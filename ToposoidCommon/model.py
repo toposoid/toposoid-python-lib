@@ -613,6 +613,37 @@ com.ideal.linked.toposoid.protocol.model.frontend
 class AnalyzedEdges(BaseModel):
     analyzedEdges:List[AnalyzedEdge]
 
+'''
+ref. https://github.com/toposoid/toposoid-deduction-protocol-model
+com.ideal.linked.toposoid.protocol.model.frontend
+'''
+class Evidence(BaseModel):
+    documentId:str    
+    filename:str
+    sentences:List[str] 
+    images:List[str]=[]
+    tables:List[str]=[]
+
+
+class KnowledgeLeaf(BaseModel):
+    type: Literal["leaf"] = "leaf"
+    leaf: KnowledgeSentenceSet
+
+class KnowledgeNode(BaseModel):
+    type: Literal["node"] = "node"
+    operator: str = Field(..., description="論理演算子 (AND, ORのみ)")
+    knowledgeLeft: 'KnowledgeTree'
+    knowledgeRight: 'KnowledgeTree'
+
+KnowledgeTree = Union[KnowledgeNode, KnowledgeLeaf]
+KnowledgeNode.model_rebuild()
+
+
+class TargetProblem(BaseModel):
+    regulation:KnowledgeTree
+    hypothesis:KnowledgeTree
+
+
 #--------------------------------------------
 # Used only with Python And Javascript libraries.
 #--------------------------------------------
