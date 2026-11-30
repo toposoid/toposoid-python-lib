@@ -15,7 +15,7 @@
 '''
 
 from pydantic import BaseModel, ValidationError, field_validator, model_validator, Field
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Literal, Union
 import regex
 import json
 from fastapi import Form
