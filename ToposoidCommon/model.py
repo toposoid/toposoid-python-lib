@@ -211,6 +211,7 @@ com.ideal.linked.toposoid.protocol.model.base
 '''
 class MatchedFeatureInfo(BaseModel):
     featureId:str
+    featureType:int
     similarity:float
 
 '''
