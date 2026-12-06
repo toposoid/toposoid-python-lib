@@ -11,4 +11,5 @@ dependencies = [
     "regex>=2026.1.15",
     "fastapi[all]>=0.112.0",
     "uuid6>=2025.0.1",
+    "cryptography>=51.0.1",
 ]
