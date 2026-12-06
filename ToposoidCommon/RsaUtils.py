@@ -1,9 +1,25 @@
+'''
+  Copyright (C) 2025  Linked Ideal LLC.[https://linked-ideal.com/]
+ 
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU Affero General Public License as
+  published by the Free Software Foundation, version 3.
+ 
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU Affero General Public License for more details.
+ 
+  You should have received a copy of the GNU Affero General Public License
+  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+'''
+
 import base64
 from pathlib import Path
 from cryptography.hazmat.primitives import serialization, hashes
 from cryptography.hazmat.primitives.asymmetric import padding
 
-class RsaDbUtils():
+class RsaUtils():
     def encrypt(self, plain_text: str, public_key_path: str = "public_key.pem") -> str:
         # 1. 公開鍵（PEM形式）の読み込み
         pem_data = Path(public_key_path).read_bytes()
