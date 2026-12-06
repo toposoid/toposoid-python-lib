@@ -31,5 +31,7 @@ setup(
         "regex",
         "langdetect",
         "fastapi"
+        "uuid6",
+        "cryptography"
     ]
 )
