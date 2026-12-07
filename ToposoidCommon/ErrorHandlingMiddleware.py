@@ -19,9 +19,9 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 import traceback
 from fastapi.encoders import jsonable_encoder
-from model import StatusInfo, TransversalState
-from InMemoryDbUtils import InMemoryDbUtils
-from LogUtils import LogUtils
+from .model import StatusInfo, TransversalState
+from .InMemoryDbUtils import InMemoryDbUtils
+from .LogUtils import LogUtils
 
 LOG = LogUtils(__name__)
 IN_MEMORY_DB_UTILS = InMemoryDbUtils()
