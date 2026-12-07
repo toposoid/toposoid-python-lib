@@ -14,7 +14,7 @@
   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 '''
 
-from pydantic import BaseModel, ValidationError, field_validator, model_validator, Field
+from pydantic import BaseModel, field_validator, model_validator, Field
 from typing import List, Dict, Any, Literal, Union
 import regex
 import json
@@ -412,90 +412,104 @@ class FeatureVectorIdentifier(BaseModel):
 
 
     @field_validator("superiorId", mode='before')
+    @classmethod
     def parseSuperiorId(cls, v):
         if not isinstance(v, str):            
-            raise ValidationError("superiorId is not StringType.")
+            raise ValueError("superiorId is not StringType.")
         return v
 
     @field_validator("featureId", mode='before')
+    @classmethod
     def parseFeatureId(cls, v):
         if not isinstance(v, str):            
-            raise ValidationError("featureId is not StringType.")
+            raise ValueError("featureId is not StringType.")
         return v
 
     @field_validator("sentenceType", mode='before')
+    @classmethod
     def parseSentenceType(cls, v):
         if not isinstance(v, int):            
-            raise ValidationError("sentenceType is not IntType.")
+            raise ValueError("sentenceType is not IntType.")
         return v
 
     @field_validator("lang", mode='before')
+    @classmethod
     def parseLang(cls, v):
         if not isinstance(v, str):            
-            raise ValidationError("lang is not StringType.")
+            raise ValueError("lang is not StringType.")
         return v
 
     @field_validator("superiorType", mode='before')
+    @classmethod
     def parseSuperiorType(cls, v):
         if not isinstance(v, int):            
-            raise ValidationError("superiorType is not IntType.")
+            raise ValueError("superiorType is not IntType.")
         return v
 
     @field_validator("nonSentenceType", mode='before')
+    @classmethod
     def parseNonSentenceType(cls, v):
         if not isinstance(v, int):            
-            raise ValidationError("nonSentenceType is not IntType.")
+            raise ValueError("nonSentenceType is not IntType.")
         return v
 
     @field_validator("caseGroupType", mode='before')
+    @classmethod
     def parseNonSentenceType(cls, v):
         if not isinstance(v, int):            
-            raise ValidationError("caseGroupType is not IntType.")
+            raise ValueError("caseGroupType is not IntType.")
         return v
 
 
     @field_validator("superiorId")
+    @classmethod
     def isNotEmptyPropositionId(cls, v):
         if not v:
-            raise ValidationError("propositionId is empty.")
+            raise ValueError("propositionId is empty.")
         return v
 
     @field_validator("featureId")
+    @classmethod
     def isNotEmptyFeatureId(cls, v):
         if not v:
-            raise ValidationError("featureId is empty.")
+            raise ValueError("featureId is empty.")
         return v
 
     @field_validator("sentenceType")
+    @classmethod
     def isNotEmptySentenceType(cls, v):
         if v > 6 or v < -1:
-            raise ValidationError("sentenceType is invalid.")
+            raise ValueError("sentenceType is invalid.")
         return v
 
     @field_validator("lang")
+    @classmethod
     def isNotEmptyLang(cls, v):
         if not v:
-            raise ValidationError("lang is empty.")
+            raise ValueError("lang is empty.")
         if v not in ["ja_JP", "en_US"] and not regex.search(r"^@@_#[0-9]+", v):
-            raise ValidationError("lang is invalid.")
+            raise ValueError("lang is invalid.")
         return v
     
     @field_validator("superiorType")
+    @classmethod
     def isNotEmptySuperiorType(cls, v):
         if v < 0:
-            raise ValidationError("superiorType is invalid.")
+            raise ValueError("superiorType is invalid.")
         return v
 
     @field_validator("nonSentenceType")
+    @classmethod
     def isNotEmptyNonSentenceType(cls, v):
         if v < 0:
-            raise ValidationError("nonSentenceType is invalid.")
+            raise ValueError("nonSentenceType is invalid.")
         return v
 
     @field_validator("caseGroupType")
+    @classmethod
     def isNotEmptyCaseGroupType(cls, v):
         if v < 0:
-            raise ValidationError("caseGroupType is invalid.")
+            raise ValueError("caseGroupType is invalid.")
         return v
 
 #For searching feature vectors.
