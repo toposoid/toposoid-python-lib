@@ -35,7 +35,7 @@ class LogUtils():
         if message is None:
             return "\t" + username
         else:
-            return message.replace("\n", "\\n").replace("\t", " ") + "\t" + username
+            return str(message).replace("\n", "\\n").replace("\t", " ") + "\t" + username
 
     def info(self, s, transversalState):
         self.LOG.info(self.formatMessageForLogger(s, transversalState.userId))
