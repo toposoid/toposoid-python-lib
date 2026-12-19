@@ -3,12 +3,12 @@
 This repository is a collection of python libraries used in the toposoid project to build docker images. Toposoid is a knowledge base construction platform.(see Toposoid　Root Project)
 
 ## Requirements
-* Python3
+* Python3.10.*
 
 ## Usage
 ```
 #${path}:This Project Direcroty
-pip install ${path}
+uv sync
 
 import ToposoidCommon as tc
 ```
